@@ -138,9 +138,13 @@ $(OPEN_GPU_KERNEL_VERSION)_bindings.rs: private bindgen_target_flags += \
         $(if $(filter type:%,$(item)),--allowlist-type=$(patsubst type:%,%,$(item)),\
         $(if $(filter var:%,$(item)),--allowlist-var=$(patsubst var:%,%,$(item)))))
 
-# Replace the bindgen version comment with an SPDX license header
+# Replace the bindgen version comment with an SPDX license header. Constants
+# that bindgen emits as part of a whole enum cannot be filtered by the allowlist,
+# so drop the ones named by skip: entries in the symbols file.
 $(OPEN_GPU_KERNEL_VERSION)_bindings.rs: private bindgen_target_extra = ; \
-	sed -Ei '1s|^/\*.*\*/$$|// SPDX-License-Identifier: GPL-2.0|' $@
+	sed -Ei '1s|^/\*.*\*/$$|// SPDX-License-Identifier: GPL-2.0|' $@ ; \
+	sed -Ei $(foreach item,$(shell cat $(src)/nvidia-open-gpu-symbols.txt),\
+	    $(if $(filter skip:%,$(item)),-e '/^pub const $(patsubst skip:%,%,$(item)):/{/;$$/!N;d}')) $@
 
 gsp_binding_test.o: $(OPEN_GPU_KERNEL_VERSION)_bindings.rs
 obj-m := gsp_binding_test.o

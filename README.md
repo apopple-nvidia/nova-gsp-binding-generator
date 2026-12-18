@@ -10,3 +10,5 @@ The result for use with nova-core will be in `<OPEN_GPU_KERNEL_MODULES_VERSION>_
 # Generating new bindings
 The symbols for which bindings are generated is controlled by the nvidia-open-gpu-symbols.txt file. This is a simple list of symbols to generate bindings for.
 Note that the correct header files from open-gpu-kernel-modules will likely need to be included by updating `<OPEN_GPU_KERNEL_MODULES_VERSION>_bindings.h`
+
+A `skip:NAME` entry removes the constant NAME from the generated file. This trims constants that bindgen emits as part of a whole enum, which an allowlist cannot filter.
