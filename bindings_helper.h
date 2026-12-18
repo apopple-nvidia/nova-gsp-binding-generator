@@ -89,7 +89,11 @@
  */
 NvU64 portTimeGetUptimeNanoseconds(void);
 
-#define NvU64_ALIGN32 u64
+typedef struct {
+        NvU32 lo;
+        NvU32 hi;
+} NvU64_ALIGN32;
+
 #define NVCPU_X86_64
 
 #define NvU64_HI32(x) x
