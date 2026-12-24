@@ -5,6 +5,7 @@
 #include <gpu/gsp/gsp_init_args.h>
 #include <generated/g_rpc-message-header.h>
 #include <gpu/gsp/gsp_fw_heap.h>
+#include <diagnostics/gsp_oom_report.h>
 #include <gsp/gsp_fw_wpr_meta.h>
 #include <libos_init_args.h>
 #include <generated/g_os_nvoc.h>
