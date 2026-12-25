@@ -43,6 +43,8 @@
 #define NvU64 u64
 #define NvS64 s64
 #define NvV64 u64
+#define NvF32 float
+#define NvF64 double
 #define NvP64 void*
 #define NvBool u8
 #define NvUPtr u64
@@ -89,7 +91,11 @@
  */
 NvU64 portTimeGetUptimeNanoseconds(void);
 
-#define NvU64_ALIGN32 u64
+typedef struct {
+        NvU32 lo;
+        NvU32 hi;
+} NvU64_ALIGN32;
+
 #define NVCPU_X86_64
 
 #define NvU64_HI32(x) x
